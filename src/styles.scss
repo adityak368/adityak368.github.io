@@ -1,0 +1,304 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Hind Siliguri', Helvetica, sans-serif;
+}
+
+.socialLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.socialIcon {
+    font-size: 1.1em;
+}
+
+img {
+    -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+    filter: grayscale(100%);
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+
+    .header {
+        width: 100%;
+
+        .logo {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin: auto;
+        }
+
+        .headerInfo {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+            .headerInfoItem {
+                margin: 2px;
+            }
+        }
+
+        #logoContainer {
+            position: relative;
+        }
+
+        #quoteOfTheDay {
+            position: absolute;
+            border: 1px solid black;
+            margin: 40px 20px;
+            padding: 20px;
+            width: 18%;
+        }
+
+        @media only screen and (max-width: 768px) {
+            #quoteOfTheDay {
+                position: inherit;
+                width: auto;
+                margin: 10px 0 0 0;
+            }
+        }
+    }
+
+    .headlineContainer {
+        display: flex;
+        padding: 10px 0px;
+
+        #resumeIntro {
+            width: 30%;
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        #newsHeadlines {
+            width: 70%;
+            margin: 0px 10px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+
+            .newsDisplay {
+                width: 100%;
+
+                img {
+                    width: 100%;
+                    max-height: 360px;
+                    object-fit: cover;
+                    display: block;
+                    margin: 8px 0;
+                }
+            }
+
+            h1,
+            h6 {
+                margin: 0px;
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            flex-direction: column;
+
+            #resumeIntro,
+            #newsHeadlines {
+                width: auto;
+                margin: 0 0 10px 0;
+            }
+        }
+    }
+
+    .heading {
+        margin: 0px;
+        padding: 2px;
+        background: black;
+        color: white;
+    }
+
+    .footer {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 10px;
+    }
+
+    .box {
+        padding: 10px;
+
+        &.dark-mode {
+            background: black;
+            color: #bbb;
+
+            h1 {
+                color: white;
+                margin: 0px;
+            }
+        }
+    }
+
+    .retryButton {
+        margin-top: 8px;
+        padding: 6px 12px;
+        background: white;
+        color: black;
+        border: 1px solid white;
+        font-family: inherit;
+        font-weight: bold;
+        cursor: pointer;
+
+        &:hover {
+            background: #ddd;
+        }
+    }
+
+    .nobullets {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    .card {
+        display: flex;
+        margin: 10px 0px;
+
+        .cardImg {
+            margin: 10px 10px 0px 0px;
+            width: 80px;
+            height: 80px;
+            max-width: 80px;
+            max-height: 80px;
+            flex-shrink: 0;
+            object-fit: contain;
+        }
+    }
+
+    #resumeDetails {
+        border: 1px solid black;
+        padding: 10px;
+        margin-bottom: 20px;
+        transition: box-shadow 0.3s ease;
+
+        &:target,
+        &.is-highlighted {
+            box-shadow: 0 0 0 3px black;
+        }
+    }
+
+    #additionalNews {
+        display: flex;
+        justify-content: space-between;
+
+        .newsDisplay {
+            margin: 10px;
+            flex: 1;
+
+            img {
+                width: 100%;
+                max-height: 220px;
+                object-fit: cover;
+                display: block;
+                margin: 8px 0;
+            }
+
+            .newsDisplayTitle {
+                line-height: 2.5ex;
+                text-overflow: ellipsis;
+                height: 7.5ex; /* 2.5ex for each visible line */
+                overflow: hidden;
+            }
+
+            .newsDisplayAuthor {
+                line-height: 2.5ex;
+                text-overflow: ellipsis;
+                height: 2.5ex; /* 2.5ex for each visible line */
+                overflow: hidden;
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            flex-direction: column;
+        }
+    }
+}
+
+@keyframes tint {
+    50% {
+        border-color: #888;
+    }
+}
+
+@keyframes fill {
+    50% {
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+}
+
+.loader {
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 0;
+
+    &__dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    &__dots__dot {
+        box-sizing: border-box;
+        width: 20px;
+        height: 20px;
+        background: transparent;
+        display: block;
+        border: 1px solid black;
+        position: relative;
+
+        &:before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            display: block;
+            background: black;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            transform-origin: center;
+        }
+
+        &:nth-child(1) {
+            animation: tint 1200ms infinite;
+
+            &:before {
+                animation: fill 1200ms infinite;
+            }
+        }
+
+        &:nth-child(2) {
+            animation: tint 1200ms infinite 200ms;
+
+            &:before {
+                animation: fill 1200ms infinite 200ms;
+            }
+        }
+
+        &:nth-child(3) {
+            animation: tint 1200ms infinite 400ms;
+
+            &:before {
+                animation: fill 1200ms infinite 400ms;
+            }
+        }
+    }
+}

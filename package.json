@@ -1,0 +1,25 @@
+{
+    "name": "adityak368-github-io",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Aditya K Resume - Newspaper themed React portfolio",
+    "type": "module",
+    "scripts": {
+        "dev": "vite --open",
+        "build": "tsc --noEmit && vite build",
+        "typecheck": "tsc --noEmit",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "devDependencies": {
+        "@types/react": "^18.3.18",
+        "@types/react-dom": "^18.3.5",
+        "@vitejs/plugin-react": "^4.3.4",
+        "sass": "^1.83.0",
+        "typescript": "^5.7.3",
+        "vite": "^6.0.7"
+    }
+}
