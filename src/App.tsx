@@ -331,15 +331,15 @@ const App: React.FC = () => {
                                 </strong>
                             </p>
                             <p>
-                                An Accomplished Engineer and with 12+ years of
-                                skin in the game building high-performance
-                                enterprise applications and scalable systems is
-                                available for hire in just 3 months notice. He
-                                has a proven track record of leading
-                                cross-functional teams, executing major system
-                                migrations, and driving product innovation from
-                                concept to production across some of the top
-                                companies in the world. Reach him today at{" "}
+                                An Accomplished Engineer with 12+ years of skin
+                                in the game building high-performance enterprise
+                                applications and scalable systems is available
+                                for hire in just 3 months notice. He has a
+                                proven track record of leading cross-functional
+                                teams, executing major system migrations, and
+                                driving product innovation from concept to
+                                production across some of the top companies in
+                                the world. Reach him today at{" "}
                                 <a href="mailto:adityak368@gmail.com">
                                     adityak368@gmail.com
                                 </a>{" "}
@@ -588,9 +588,9 @@ const App: React.FC = () => {
                             AWS, Azure, Microservices, Kubernetes, Docker,
                             DynamoDB, MongoDB, Cassandra, PostgreSQL and Redis
                         </strong>
-                        , backed by his C++ roots from Tektronix and Intel,
-                        Java from Amazon and Android apps (10 apps in Google
-                        Play Store), and Go/Rust from projects.
+                        , backed by his C++ roots from Tektronix and Intel, Java
+                        from Amazon and Android apps (10 apps in Google Play
+                        Store), and Go/Rust from projects.
                     </p>
                     <p>
                         He is also familiar with Git, CI/CD, Jenkins, JIRA,
