@@ -1,20 +1,20 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import ColoredLine from './components/ColoredLine';
-import Message from './components/Message';
-import Loader from './components/Loader';
-import Card from './components/Card';
-import NewsDisplay from './components/NewsDisplay';
-import type { NewsArticle } from './types/news';
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import ColoredLine from "./components/ColoredLine";
+import Message from "./components/Message";
+import Loader from "./components/Loader";
+import Card from "./components/Card";
+import NewsDisplay from "./components/NewsDisplay";
+import type { NewsArticle } from "./types/news";
 
 const NYT_WORLD_RSS_URL =
-    'https://rss.nytimes.com/services/xml/rss/nyt/World.xml';
+    "https://rss.nytimes.com/services/xml/rss/nyt/World.xml";
 const FETCH_TIMEOUT_MS = 10000;
-const DC_NAMESPACE = 'http://purl.org/dc/elements/1.1/';
-const MEDIA_NAMESPACE = 'http://search.yahoo.com/mrss/';
+const DC_NAMESPACE = "http://purl.org/dc/elements/1.1/";
+const MEDIA_NAMESPACE = "http://search.yahoo.com/mrss/";
 
 const pickRandomArticles = (
     articles: NewsArticle[],
-    count: number
+    count: number,
 ): NewsArticle[] => {
     if (!Array.isArray(articles) || articles.length === 0) {
         return [];
@@ -29,11 +29,11 @@ const pickRandomArticles = (
 };
 
 const getTagText = (parent: Element, tagName: string): string =>
-    parent.getElementsByTagName(tagName)[0]?.textContent?.trim() ?? '';
+    parent.getElementsByTagName(tagName)[0]?.textContent?.trim() ?? "";
 
 const formatPublishedDate = (rawDate: string): string => {
     if (!rawDate) {
-        return '';
+        return "";
     }
     const parsed = new Date(rawDate);
     return Number.isNaN(parsed.getTime()) ? rawDate : parsed.toDateString();
@@ -41,45 +41,45 @@ const formatPublishedDate = (rawDate: string): string => {
 
 const parseNytRssFeed = (xmlText: string): NewsArticle[] => {
     const parser = new DOMParser();
-    const doc = parser.parseFromString(xmlText, 'text/xml');
-    if (doc.querySelector('parsererror')) {
-        throw new Error('Unable to parse the NYT RSS feed.');
+    const doc = parser.parseFromString(xmlText, "text/xml");
+    if (doc.querySelector("parsererror")) {
+        throw new Error("Unable to parse the NYT RSS feed.");
     }
 
-    const items = Array.from(doc.getElementsByTagName('item'));
+    const items = Array.from(doc.getElementsByTagName("item"));
     const articles: NewsArticle[] = [];
 
     for (const item of items) {
-        const title = getTagText(item, 'title');
+        const title = getTagText(item, "title");
         if (!title) {
             continue;
         }
 
         const creatorNode =
-            item.getElementsByTagNameNS(DC_NAMESPACE, 'creator')[0] ??
-            item.getElementsByTagName('dc:creator')[0];
-        const creator = creatorNode?.textContent?.trim() ?? '';
+            item.getElementsByTagNameNS(DC_NAMESPACE, "creator")[0] ??
+            item.getElementsByTagName("dc:creator")[0];
+        const creator = creatorNode?.textContent?.trim() ?? "";
         const byline = creator
-            ? creator.startsWith('By ')
+            ? creator.startsWith("By ")
                 ? creator
                 : `By ${creator}`
-            : '';
+            : "";
 
         const mediaNode =
-            item.getElementsByTagNameNS(MEDIA_NAMESPACE, 'content')[0] ??
-            item.getElementsByTagName('media:content')[0];
-        const mediaUrl = mediaNode?.getAttribute('url') ?? '';
-        const mediaType = mediaNode?.getAttribute('medium') ?? 'image';
+            item.getElementsByTagNameNS(MEDIA_NAMESPACE, "content")[0] ??
+            item.getElementsByTagName("media:content")[0];
+        const mediaUrl = mediaNode?.getAttribute("url") ?? "";
+        const mediaType = mediaNode?.getAttribute("medium") ?? "image";
 
         articles.push({
             title,
-            abstract: getTagText(item, 'description'),
-            url: getTagText(item, 'link'),
+            abstract: getTagText(item, "description"),
+            url: getTagText(item, "link"),
             byline,
-            published_date: formatPublishedDate(getTagText(item, 'pubDate')),
+            published_date: formatPublishedDate(getTagText(item, "pubDate")),
             multimedia:
-                mediaUrl && mediaType === 'image'
-                    ? [{ url: mediaUrl, type: 'image' }]
+                mediaUrl && mediaType === "image"
+                    ? [{ url: mediaUrl, type: "image" }]
                     : null,
         });
     }
@@ -91,7 +91,7 @@ const fetchNews = async (signal: AbortSignal): Promise<NewsArticle[]> => {
     const response = await fetch(NYT_WORLD_RSS_URL, { signal });
     if (!response.ok) {
         throw new Error(
-            `News service responded with status ${response.status}`
+            `News service responded with status ${response.status}`,
         );
     }
     const xmlText = await response.text();
@@ -99,9 +99,9 @@ const fetchNews = async (signal: AbortSignal): Promise<NewsArticle[]> => {
 };
 
 const hideOnImageError = (
-    event: React.SyntheticEvent<HTMLImageElement>
+    event: React.SyntheticEvent<HTMLImageElement>,
 ): void => {
-    event.currentTarget.style.display = 'none';
+    event.currentTarget.style.display = "none";
 };
 
 interface NewsState {
@@ -116,7 +116,7 @@ interface NewsState {
 const INITIAL_NEWS_STATE: NewsState = {
     isLoading: true,
     isNewsFetchError: false,
-    errorDetails: '',
+    errorDetails: "",
     articles: null,
     featuredArticle: null,
     additionalArticles: [],
@@ -127,7 +127,9 @@ const App: React.FC = () => {
     const [isResumeHighlighted, setIsResumeHighlighted] = useState(false);
     const resumeRef = useRef<HTMLDivElement>(null);
     const loadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+        null,
+    );
     const abortControllerRef = useRef<AbortController | null>(null);
     const isMountedRef = useRef(true);
 
@@ -136,12 +138,12 @@ const App: React.FC = () => {
             event.preventDefault();
             if (resumeRef.current) {
                 resumeRef.current.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start',
+                    behavior: "smooth",
+                    block: "start",
                 });
             }
-            if (window.location.hash !== '#resumeDetails') {
-                window.history.replaceState(null, '', '#resumeDetails');
+            if (window.location.hash !== "#resumeDetails") {
+                window.history.replaceState(null, "", "#resumeDetails");
             }
             setIsResumeHighlighted(true);
             if (highlightTimerRef.current !== null) {
@@ -151,7 +153,7 @@ const App: React.FC = () => {
                 setIsResumeHighlighted(false);
             }, 1500);
         },
-        []
+        [],
     );
 
     const cleanupPendingRequests = useCallback((): void => {
@@ -168,7 +170,10 @@ const App: React.FC = () => {
     const loadNews = useCallback(async (): Promise<void> => {
         const controller = new AbortController();
         abortControllerRef.current = controller;
-        const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+        const timeoutId = setTimeout(
+            () => controller.abort(),
+            FETCH_TIMEOUT_MS,
+        );
 
         try {
             const results = await fetchNews(controller.signal);
@@ -181,7 +186,7 @@ const App: React.FC = () => {
                 setNewsState({
                     isLoading: false,
                     isNewsFetchError: false,
-                    errorDetails: '',
+                    errorDetails: "",
                     articles: results,
                     featuredArticle: picked[0] ?? null,
                     additionalArticles: picked.slice(1),
@@ -191,7 +196,7 @@ const App: React.FC = () => {
                     isLoading: false,
                     isNewsFetchError: true,
                     errorDetails:
-                        'No news articles were returned by the service.',
+                        "No news articles were returned by the service.",
                     articles: null,
                     featuredArticle: null,
                     additionalArticles: [],
@@ -203,9 +208,9 @@ const App: React.FC = () => {
             }
             const err = error instanceof Error ? error : null;
             const message =
-                err && err.name === 'AbortError'
-                    ? 'The request timed out while fetching breaking news.'
-                    : err?.message || 'Unable to reach the news service.';
+                err && err.name === "AbortError"
+                    ? "The request timed out while fetching breaking news."
+                    : err?.message || "Unable to reach the news service.";
 
             setNewsState({
                 isLoading: false,
@@ -229,7 +234,7 @@ const App: React.FC = () => {
             ...prev,
             isLoading: true,
             isNewsFetchError: false,
-            errorDetails: '',
+            errorDetails: "",
         }));
 
         loadTimerRef.current = setTimeout(() => {
@@ -292,19 +297,19 @@ const App: React.FC = () => {
                 <div className="headerInfo">
                     <div
                         className="headerInfoItem"
-                        style={{ marginRight: 'auto' }}
+                        style={{ marginRight: "auto" }}
                     >
                         VOL. CLXII... No. 1993
                     </div>
-                    <div className="headerInfoItem" style={{ margin: 'auto' }}>
+                    <div className="headerInfoItem" style={{ margin: "auto" }}>
                         © {new Date().getFullYear()} The New York Times
                     </div>
-                    <div className="headerInfoItem" style={{ margin: 'auto' }}>
+                    <div className="headerInfoItem" style={{ margin: "auto" }}>
                         NEW YORK, {new Date().toDateString().toUpperCase()}
                     </div>
                     <div
                         className="headerInfoItem"
-                        style={{ marginLeft: 'auto' }}
+                        style={{ marginLeft: "auto" }}
                     >
                         $1
                     </div>
@@ -317,8 +322,8 @@ const App: React.FC = () => {
                     <div>
                         <h3 className="heading">CLASSIFIEDS</h3>
                         <ColoredLine color="white" height={1.5} />
-                        <div style={{ padding: '5px' }}>
-                            <h5 style={{ margin: '5px 0px' }}>FOR HIRE!</h5>
+                        <div style={{ padding: "5px" }}>
+                            <h5 style={{ margin: "5px 0px" }}>FOR HIRE!</h5>
                             <p>
                                 <strong>
                                     Lead / Staff Software Engineer / Engineering
@@ -326,20 +331,19 @@ const App: React.FC = () => {
                                 </strong>
                             </p>
                             <p>
-                                An Accomplished Engineer and Leader with 12+
-                                years of skin in the game building
-                                high-performance enterprise applications and
-                                scalable systems is available for hire in just 3
-                                months notice. He has a proven track record of
-                                leading cross-functional teams, executing major
-                                system migrations, and driving product
-                                innovation from concept to production across
-                                some of the top companies in the world. Reach
-                                him today at{' '}
+                                An Accomplished Engineer and with 12+ years of
+                                skin in the game building high-performance
+                                enterprise applications and scalable systems is
+                                available for hire in just 3 months notice. He
+                                has a proven track record of leading
+                                cross-functional teams, executing major system
+                                migrations, and driving product innovation from
+                                concept to production across some of the top
+                                companies in the world. Reach him today at{" "}
                                 <a href="mailto:adityak368@gmail.com">
                                     adityak368@gmail.com
-                                </a>{' '}
-                                or via{' '}
+                                </a>{" "}
+                                or via{" "}
                                 <a
                                     className="socialLink"
                                     href="https://linkedin.com/in/aditya-k-b896165a"
@@ -350,13 +354,13 @@ const App: React.FC = () => {
                                     />
                                     LinkedIn
                                 </a>
-                                . Get to know him{' '}
+                                . Get to know him{" "}
                                 <a
                                     href="#resumeDetails"
                                     onClick={scrollToResumeDetails}
                                 >
                                     here
-                                </a>{' '}
+                                </a>{" "}
                                 (
                                 <a href="https://drive.google.com/file/d/1_BoAl31hHRVVS2W8mj9hzLd7GMyi0J7w/view?usp=drive_link">
                                     Resume
@@ -381,27 +385,23 @@ const App: React.FC = () => {
             <div
                 ref={resumeRef}
                 id="resumeDetails"
-                className={isResumeHighlighted ? 'is-highlighted' : undefined}
+                className={isResumeHighlighted ? "is-highlighted" : undefined}
             >
                 <h3 className="heading">ADVERTISEMENTS</h3>
-                <div style={{ padding: '5px' }}>
+                <div style={{ padding: "5px" }}>
                     <h3>Meet Aditya!</h3>
                     <p>
-                        Aditya loves to build complex software. He has worked in
-                        software development for 12+ years. He does not limit
-                        himself to any particular domain/component/tech stack
-                        and considers himself a{' '}
-                        <strong>generalist and language agnostic</strong> and
-                        also a <strong>full stack engineer</strong>. He also
-                        likes to solve algorithmic problems. He likes to
-                        optimize the code he writes and also come up with good
-                        designs. He does whatever it takes to get the job done.
-                    </p>
-                    <p>
-                        He is also an Engineering leader. He has experience
-                        leading projects from initiation to delivery and has
-                        developed applications for mobile/desktop/web and has
-                        good idea about the end to end ecosystem.
+                        Aditya loves to build complex software. With 12+ years
+                        in software development, he does not limit himself to
+                        any particular domain, component, or tech stack and
+                        considers himself a{" "}
+                        <strong>generalist and language agnostic</strong>{" "}
+                        <strong>full stack engineer</strong> as well as an
+                        engineering leader. He enjoys tackling algorithmic
+                        challenges, designing clean and scalable architectures,
+                        and tuning performance—leading projects from initiation
+                        to production delivery across mobile, desktop, and web
+                        ecosystems.
                     </p>
                     <h4>
                         Thats all good, but where has he worked till now? and
@@ -418,11 +418,10 @@ const App: React.FC = () => {
                                 description={
                                     <p>
                                         He drives architecture, cross-team
-                                        alignment, and operational stability
-                                        for{' '}
+                                        alignment, and operational stability for{" "}
                                         <a href="https://developer.amazon.com/fire-tv">
                                             FireTV
-                                        </a>{' '}
+                                        </a>{" "}
                                         system applications (Keyboard, Legal
                                         &amp; Compliance, Parental Controls, and
                                         Settings). He led a major Settings UI
@@ -450,10 +449,10 @@ const App: React.FC = () => {
                                         In SmartRecruiters he led a team of 3
                                         engineers driving the frontend
                                         development and JS-to-TS migration of
-                                        the{' '}
+                                        the{" "}
                                         <a href="https://www.smartrecruiters.com/recruiting-software/smartpal/">
                                             SmartPal
-                                        </a>{' '}
+                                        </a>{" "}
                                         Chatbot. He owned the technical roadmap,
                                         sprint planning, risk mitigation, and
                                         stakeholder milestones, while
@@ -474,16 +473,16 @@ const App: React.FC = () => {
                                     <>
                                         <p>
                                             He delivered enterprise security
-                                            features for{' '}
+                                            features for{" "}
                                             <a href="https://www.teamviewer.com/en/teamviewer-tensor/">
                                                 TeamViewer Tensor
                                             </a>
                                             , primarily working on the web
                                             portal built with React/Typescript
-                                            and C#, as well as the{' '}
+                                            and C#, as well as the{" "}
                                             <a href="https://www.teamviewer.com/en/">
                                                 TeamViewer
-                                            </a>{' '}
+                                            </a>{" "}
                                             client written in C++. He also built
                                             a custom device emulator to
                                             accelerate automated testing
@@ -492,22 +491,22 @@ const App: React.FC = () => {
                                             mentoring juniors.
                                         </p>
                                         <p>
-                                            List of released features:{' '}
+                                            List of released features:{" "}
                                             <a href="https://www.teamviewer.com/en/teamviewer-tensor/comprehensive-activity-logging/">
                                                 Auditability
                                             </a>
-                                            ,{' '}
+                                            ,{" "}
                                             <a href="https://www.teamviewer.com/en/teamviewer-tensor/conditional-access/">
                                                 Conditional Access
                                             </a>
-                                            ,{' '}
+                                            ,{" "}
                                             <a href="https://www.teamviewer.com/en/custom-modules/">
                                                 Custom Modules
                                             </a>
-                                            ,{' '}
+                                            ,{" "}
                                             <a href="https://www.teamviewer.com/en/features/automated-mass-deployment/">
                                                 Mass Deployment
-                                            </a>{' '}
+                                            </a>{" "}
                                             and Assignment
                                         </p>
                                     </>
@@ -521,19 +520,19 @@ const App: React.FC = () => {
                                 linkUrl="https://www.intel.com"
                                 description={
                                     <p>
-                                        At Intel he worked on the{' '}
+                                        At Intel he worked on the{" "}
                                         <a href="https://androidmtk.com/download-intel-phone-flash-tool">
                                             Platform Flash Tool
-                                        </a>{' '}
-                                        in C++/Qt to flash firmware onto Intel
+                                        </a>{" "}
+                                        in C++ to flash firmware onto Intel
                                         Android, IOT, and PC platforms across
                                         all major OS. He also developed an
                                         end-to-end web portal to automate power
                                         consumption and performance testing on
                                         embedded devices and tablets, complete
                                         with a custom test scheduler and client
-                                        streaming real-time analytics to
-                                        central dashboards.
+                                        streaming real-time analytics to central
+                                        dashboards.
                                     </p>
                                 }
                             />
@@ -548,10 +547,10 @@ const App: React.FC = () => {
                                         During his time in Tektronix Aditya was
                                         involved in multiple projects. Most
                                         notable are building the complete
-                                        software running on{' '}
+                                        software running on{" "}
                                         <a href="https://in.tek.com/oscilloscope/tbs2000-basic-oscilloscope">
                                             TBS200 series
-                                        </a>{' '}
+                                        </a>{" "}
                                         oscilloscopes from scratch, engineering
                                         a full-stack lab management platform for
                                         real-time experiment data, and
@@ -573,23 +572,23 @@ const App: React.FC = () => {
                     </h4>
                     <p>
                         Aditya has led projects across SmartRecruiters and
-                        Amazon and is comfortable across{' '}
+                        Amazon and is comfortable across{" "}
                         <strong>
-                            TypeScript, JavaScript, Node.js, Go, Java, C++/Qt
-                            and Rust
+                            TypeScript, JavaScript, Node.js, Go, Java, C++ and
+                            Rust
                         </strong>
-                        . On the frontend and web side he works with{' '}
+                        . On the frontend and web side he works with{" "}
                         <strong>
                             React, Redux, Next.js, GraphQL, ElectronJS and
                             HTML5/CSS3
-                        </strong>{' '}
+                        </strong>{" "}
                         (this site is written in React + TypeScript). For cloud
-                        and data he builds with{' '}
+                        and data he builds with{" "}
                         <strong>
                             AWS, Azure, Microservices, Kubernetes, Docker,
                             DynamoDB, MongoDB, Cassandra, PostgreSQL and Redis
                         </strong>
-                        , backed by his C++/Qt roots from Tektronix and Intel,
+                        , backed by his C++ roots from Tektronix and Intel,
                         Java from Amazon and Android apps (10 apps in Google
                         Play Store), and Go/Rust from projects.
                     </p>
@@ -634,12 +633,12 @@ const App: React.FC = () => {
                     </ul>
 
                     <h4>
-                        Have a look at his works @{' '}
-                        <a href="https://github.com/adityak368">Github</a>,{' '}
+                        Have a look at his works @{" "}
+                        <a href="https://github.com/adityak368">Github</a>,{" "}
                         <a href="https://play.google.com/store/apps/developer?id=Aditya+K&hl=en_IN">
                             Google Play
-                        </a>{' '}
-                        and connect on{' '}
+                        </a>{" "}
+                        and connect on{" "}
                         <a
                             className="socialLink"
                             href="https://linkedin.com/in/aditya-k-b896165a"
