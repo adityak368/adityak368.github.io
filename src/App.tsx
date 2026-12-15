@@ -336,9 +336,9 @@ const App: React.FC = () => {
                                 applications and scalable systems is available
                                 for hire in just 3 months notice. He has a
                                 proven track record of leading cross-functional
-                                teams, executing major system migrations, and
-                                driving product development from concept to
-                                production across some of the top companies in
+                                teams, driving product development from concept
+                                to production, and executing major system
+                                migrations across some of the top companies in
                                 the world. Reach him today at{" "}
                                 <a href="mailto:adityak368@gmail.com">
                                     adityak368@gmail.com
