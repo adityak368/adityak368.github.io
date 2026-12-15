@@ -337,7 +337,7 @@ const App: React.FC = () => {
                                 for hire in just 3 months notice. He has a
                                 proven track record of leading cross-functional
                                 teams, executing major system migrations, and
-                                driving product innovation from concept to
+                                driving product development from concept to
                                 production across some of the top companies in
                                 the world. Reach him today at{" "}
                                 <a href="mailto:adityak368@gmail.com">
@@ -418,7 +418,8 @@ const App: React.FC = () => {
                                 description={
                                     <p>
                                         He drives architecture, cross-team
-                                        alignment, and operational stability for{" "}
+                                        alignment, and operational excellence
+                                        for{" "}
                                         <a href="https://developer.amazon.com/fire-tv">
                                             FireTV
                                         </a>{" "}
@@ -477,18 +478,17 @@ const App: React.FC = () => {
                                             <a href="https://www.teamviewer.com/en/teamviewer-tensor/">
                                                 TeamViewer Tensor
                                             </a>
-                                            , primarily working on the web
-                                            portal built with React/Typescript
-                                            and C#, as well as the{" "}
+                                            , contributing across both the web
+                                            portal and the{" "}
                                             <a href="https://www.teamviewer.com/en/">
                                                 TeamViewer
                                             </a>{" "}
-                                            client written in C++. He also built
-                                            a custom device emulator to
-                                            accelerate automated testing
-                                            pipelines and streamline internal
-                                            developer workflows, alongside
-                                            mentoring juniors.
+                                            desktop client. He also built a
+                                            custom device emulator to accelerate
+                                            automated testing pipelines and
+                                            streamline internal developer
+                                            workflows, alongside mentoring
+                                            juniors.
                                         </p>
                                         <p>
                                             List of released features:{" "}
@@ -544,22 +544,21 @@ const App: React.FC = () => {
                                 linkUrl="https://www.tektronix.com"
                                 description={
                                     <p>
-                                        During his time in Tektronix Aditya was
-                                        involved in multiple projects. Most
-                                        notable are building the complete
-                                        software running on{" "}
+                                        During his time at Tektronix, Aditya
+                                        worked across several projects,
+                                        including developing software for the{" "}
                                         <a href="https://in.tek.com/oscilloscope/tbs2000-basic-oscilloscope">
                                             TBS200 series
                                         </a>{" "}
-                                        oscilloscopes from scratch, engineering
-                                        a full-stack lab management platform for
-                                        real-time experiment data, and
-                                        implementing proprietary-protocol socket
-                                        streaming to feed live oscilloscope data
-                                        into interactive web apps (plus Mobile
-                                        App Development and prototyping). It was
-                                        his first company and he learned a lot
-                                        during this time.
+                                        oscilloscopes, engineering a full-stack
+                                        lab management platform to collect and
+                                        analyze real-time experiment data, and
+                                        implementing socket streaming modules to
+                                        feed live oscilloscope data into
+                                        interactive web applications (alongside
+                                        mobile app development). It was his
+                                        first company out of college, and he
+                                        learned a great deal there.
                                     </p>
                                 }
                             />
@@ -589,13 +588,14 @@ const App: React.FC = () => {
                             DynamoDB, MongoDB, Cassandra, PostgreSQL and Redis
                         </strong>
                         , backed by his C++ roots from Tektronix and Intel, Java
-                        from Amazon and Android apps (10 apps in Google Play
-                        Store), and Go/Rust from projects.
+                        and Rust from Amazon and Android apps, and Go from
+                        personal projects.
                     </p>
                     <p>
-                        He is also familiar with Git, CI/CD, Jenkins, JIRA,
-                        Bitbucket, RESTful APIs, Sockets and agile processes,
-                        following Scrum for his day to day activities.
+                        On the engineering workflow side, he is well-versed in
+                        RESTful APIs, socket communication, and automated CI/CD
+                        pipelines using Git, Bitbucket, Jenkins, and JIRA,
+                        leading day-to-day delivery within agile Scrum teams.
                     </p>
 
                     <h4>Nice. What but did he study?</h4>
